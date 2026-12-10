@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paneles · eGenya</title>
+    <meta name="claude:search" content="Panel de indicadores de limpieza de eGenya para un cliente de oficinas, con datos de muestra. Muestra cumplimiento por semana, registros, cumplimiento por tipo de zona y por piso, incidentes por semana y recurrencia de atrasos, con filtros de clúster y período. Estilo de dashboard claro con barras verdes, amarillas y rojas." />
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- Inter desde Google Fonts, igual que Product y el prototipo: es el mismo archivo
+         y se dibuja igual. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+    <script type="module" crossorigin src="./assets/serveo-BdAcN5lh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/serveo-F_RoI9w0.css">
+    <style>
+      /* Pantalla de clave: tapa los paneles hasta que se escribe la contraseña.
+         Es una barrera visual, no seguridad real. */
+      html:not(.ok) #root { visibility: hidden; }
+      #clave { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background: #f5f8f8; font-family: Inter, system-ui, sans-serif; }
+      html.ok #clave { display: none; }
+      #clave form { width: 100%; max-width: 380px; background: #fff; border: 1px solid #e5eaea; border-radius: 16px; padding: 32px 28px; box-shadow: 0 8px 24px rgba(0,66,69,.08); }
+      #clave h1 { margin: 0 0 6px; font-size: 20px; color: #111827; }
+      #clave p { margin: 0 0 20px; font-size: 14px; color: #4b5563; line-height: 1.45; }
+      #clave label { display: block; font-size: 12px; color: #6b7280; margin-bottom: 8px; }
+      #clave input { width: 100%; box-sizing: border-box; height: 44px; border: 1px solid #d1d5db; border-radius: 10px; padding: 0 14px; font: 16px Inter, system-ui, sans-serif; }
+      #clave input:focus { outline: 2px solid #02bcb7; outline-offset: 1px; border-color: #02bcb7; }
+      #clave button { margin-top: 16px; width: 100%; height: 44px; border: 0; border-radius: 10px; background: #004245; color: #fff; font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; }
+      #clave button:hover { background: #19707e; }
+      #clave .error { min-height: 18px; margin: 8px 0 0; font-size: 13px; color: #e03022; }
+      #clave .marca { display: block; height: 22px; margin-bottom: 20px; color: #02bcb7; font-weight: 700; font-size: 20px; }
+    </style>
+  </head>
+  <body class="flex min-h-full flex-col">
+    <div id="clave">
+      <form id="clave-form" autocomplete="off">
+        <span class="marca">eGenya</span>
+        <h1>Paneles</h1>
+        <p>Escribe la contraseña que te enviamos para ver los paneles.</p>
+        <label for="clave-input">Contraseña</label>
+        <input id="clave-input" type="password" autofocus />
+        <p class="error" id="clave-error" role="alert"></p>
+        <button type="submit">Ver paneles</button>
+      </form>
+    </div>
+    <script>
+      {
+        const H = '9f6f7ca3a1059e36f65ddfa9af47a27baf43f69de026a01b0bb49779d7f5f20d';
+        const abrir = () => document.documentElement.classList.add('ok');
+        try { if (sessionStorage.getItem('paneles-ok') === H) abrir(); } catch (e) {}
+        const hex = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+        document.getElementById('clave-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const input = document.getElementById('clave-input');
+          if ((await hex(input.value.trim())) === H) {
+            try { sessionStorage.setItem('paneles-ok', H); } catch (er) {}
+            abrir();
+          } else {
+            document.getElementById('clave-error').textContent = 'La contraseña no es correcta. Revisa y vuelve a intentar.';
+            input.select();
+          }
+        });
+      }
+    </script>
+    <div id="root" class="flex min-h-full flex-col"></div>
+  </body>
+</html>
